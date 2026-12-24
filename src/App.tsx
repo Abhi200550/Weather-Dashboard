@@ -1,16 +1,9 @@
+import { locations, sample } from './data/weather';
 import React, { useState } from 'react';
 import { Cloud, MapPin, Thermometer, ChevronDown } from 'lucide-react';
 
 function App() {
-  const [location, setLocation] = useState('New York, USA');
-  const locations = [
-    'New York, USA',
-    'London, UK',
-    'Tokyo, Japan',
-    'Paris, France',
-    'Sydney, Australia'
-  ];
-
+  const [location, setLocation] = useState(locations[0]);
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center p-4">
       <div className="bg-white/90 backdrop-blur-sm w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
@@ -39,7 +32,7 @@ function App() {
             <div className="flex items-start">
               <Thermometer className="w-8 h-8 text-red-500 mr-2" />
               <div className="flex items-start">
-                <span className="text-6xl font-bold text-gray-800">24</span>
+                <span className="text-6xl font-bold text-gray-800">{sample.temperature}</span>
                 <span className="text-2xl font-semibold text-gray-600 mt-1">°C</span>
               </div>
             </div>
@@ -48,8 +41,8 @@ function App() {
 
           {/* Weather Description */}
           <div className="mt-6">
-            <h2 className="text-2xl font-semibold text-gray-800">Partly Cloudy</h2>
-            <p className="text-gray-600 mt-1">A mix of clouds and sun</p>
+            <h2 className="text-2xl font-semibold text-gray-800">{sample.condition}</h2>
+            <p className="text-gray-600 mt-1">{sample.summary} · Sample data</p>
           </div>
 
           {/* Additional Info */}
@@ -57,11 +50,11 @@ function App() {
             <div className="grid grid-cols-2 gap-4">
               <div className="text-center">
                 <p className="text-gray-500">Humidity</p>
-                <p className="text-xl font-semibold text-gray-800">65%</p>
+                <p className="text-xl font-semibold text-gray-800">{sample.humidity}%</p>
               </div>
               <div className="text-center">
                 <p className="text-gray-500">Wind</p>
-                <p className="text-xl font-semibold text-gray-800">12 km/h</p>
+                <p className="text-xl font-semibold text-gray-800">{sample.wind} km/h</p>
               </div>
             </div>
           </div>
