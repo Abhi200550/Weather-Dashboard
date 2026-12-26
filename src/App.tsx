@@ -1,5 +1,5 @@
 import { locations, sample } from './data/weather';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Cloud, MapPin, Thermometer, ChevronDown } from 'lucide-react';
 
 function App() {
